@@ -3,6 +3,8 @@ import express from "express";
 import cors from "cors";
 import energyRoutes from "./routes/energyRoutes.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
+import chargerRoutes from "./routes/chargerRoutes.js";
+import reservationRoutes from "./routes/reservationRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -15,6 +17,8 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api", energyRoutes);
+app.use("/api", chargerRoutes);
+app.use("/api", reservationRoutes);
 
 app.use(errorHandler);
 
