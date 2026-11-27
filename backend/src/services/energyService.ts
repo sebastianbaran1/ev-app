@@ -4,7 +4,7 @@ import {
 } from "../clients/carbonIntensityClient.js";
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
-const CLEAN_SOURCES = ["biomass", "nuclear", "hydro", "wind", "solar"];
+export const CLEAN_SOURCES = ["biomass", "nuclear", "hydro", "wind", "solar"];
 
 const utcDateFormatter = new Intl.DateTimeFormat("en-CA", {
   timeZone: "UTC",
@@ -26,7 +26,7 @@ export type EnergyMixResponse = {
   isStale: boolean;
 };
 
-function round(value: number): number {
+export function round(value: number): number {
   return Number(value.toFixed(2));
 }
 
