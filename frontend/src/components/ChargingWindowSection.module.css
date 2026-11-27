@@ -1,0 +1,82 @@
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.buttonGroup {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.hourBtn {
+  background: var(--bg);
+  border: none;
+  border-right: 1px solid var(--line);
+  padding: 8px 20px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  transition: background-color 0.1s ease;
+}
+
+.hourBtn:last-child {
+  border-right: none;
+}
+
+.hourBtn:hover {
+  background: var(--bg-subtle);
+}
+
+.hourBtnActive {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.hourBtnActive:hover {
+  background: var(--ink);
+}
+
+.resultPanel {
+  border: 1px solid var(--line);
+  padding: 24px;
+}
+
+.resultGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 24px;
+}
+
+.dataGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dataLabel {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.dataValue {
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.dataValueClean {
+  color: var(--clean);
+}
