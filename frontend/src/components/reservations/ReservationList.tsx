@@ -3,6 +3,7 @@ import { cancelReservation } from "../../api/evApi";
 import type { Reservation } from "../../types/api";
 import { formatReservationRange } from "../../utils/dateFormat";
 import styles from "./ReservationList.module.css";
+import { useEffect } from "react";
 
 interface ReservationListProps {
   reservations: Reservation[];
@@ -28,12 +29,31 @@ export function ReservationList({
     },
   });
 
+  const { isSuccess, reset } = cancelMutation;
+
+  useEffect(() => {
+    if (!isSuccess) return;
+
+    const timer = setTimeout(() => {
+      reset();
+    }, 4000);
+
+    return () => clearTimeout(timer);
+  }, [isSuccess, reset]);
+
   return (
     <div>
       <div className={styles.header}>
         <h3 className={styles.title}>Lista rezerwacji</h3>
         {!isPending && !error && (
-          <span className={styles.count}>{reservations.length} pozycji</span>
+          <span className={styles.count}>
+            {reservations.length}
+            {reservations.length === 1
+              ? " pozycja"
+              : reservations.length >= 2 && reservations.length <= 4
+                ? " pozycje"
+                : " pozycji"}
+          </span>
         )}
       </div>
 
