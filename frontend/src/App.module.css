@@ -30,6 +30,17 @@
   letter-spacing: 0.04em;
 }
 
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.themeBtn {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
 @media (max-width: 720px) {
   .container {
     padding: 0 16px 48px;

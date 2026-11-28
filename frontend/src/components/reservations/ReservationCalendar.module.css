@@ -40,14 +40,14 @@
   --fc-classic-muted-foreground: var(--ink-muted);
   --fc-classic-border: var(--line);
   --fc-classic-strong-border: var(--ink-muted);
-  --fc-classic-today: rgba(24, 24, 27, 0.04);
+  --fc-classic-today: var(--bg-subtle);
   --fc-classic-primary: var(--ink);
-  --fc-classic-primary-foreground: #ffffff;
-  --fc-classic-button: var(--ink);
-  --fc-classic-button-border: var(--ink);
-  --fc-classic-button-strong: #27272a;
-  --fc-classic-button-strong-border: var(--ink);
-  --fc-classic-button-foreground: #ffffff;
+  --fc-classic-primary-foreground: var(--bg);
+  --fc-classic-button: var(--bg);
+  --fc-classic-button-border: var(--line);
+  --fc-classic-button-strong: var(--bg-hover);
+  --fc-classic-button-strong-border: var(--ink-muted);
+  --fc-classic-button-foreground: var(--ink);
   --fc-classic-now: var(--clean);
 }
 
@@ -58,9 +58,59 @@
 }
 
 .calendarTheme > div > div:first-child button {
-  font-size: 0.85rem;
-  padding: 6px 10px;
+  position: relative;
   height: 32px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.calendarTheme > div > div:first-child button:only-child {
+  border-radius: 3px;
+}
+
+.calendarTheme > div > div:first-child button:first-child:not(:last-child) {
+  border-radius: 3px 0 0 3px;
+}
+
+.calendarTheme > div > div:first-child button:last-child:not(:first-child) {
+  border-radius: 0 3px 3px 0;
+}
+
+.calendarTheme > div > div:first-child button + button {
+  margin-left: -1px;
+}
+
+.calendarTheme > div > div:first-child button:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--ink);
+  z-index: 1;
+}
+
+.calendarTheme > div > div:first-child button[aria-selected="true"],
+.calendarTheme
+  > div
+  > div:first-child
+  button[aria-selected="true"]:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  z-index: 2;
+}
+
+.calendarTheme > div > div:first-child button:disabled {
+  background: var(--bg);
+  border-color: var(--line);
+  color: var(--ink-muted);
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 @media (max-width: 640px) {

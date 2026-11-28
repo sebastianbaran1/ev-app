@@ -1,8 +1,10 @@
 :root {
+  color-scheme: light;
   --bg: #ffffff;
   --bg-subtle: #fafaf9;
   --bg-hover: #f4f4f5;
   --ink: #18181b;
+  --ink-hover: #27272a;
   --ink-secondary: #52525b;
   --ink-muted: #71717a;
   --line: #e4e4e7;
@@ -21,6 +23,43 @@
   --font-sans:
     -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #09090b;
+  --bg-subtle: #141417;
+  --bg-hover: #27272a;
+  --ink: #f4f4f5;
+  --ink-hover: #d4d4d8;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #8b8b95;
+  --line: #27272a;
+  --clean: #4ade80;
+  --clean-track: #27272a;
+  --fossil: #52525b;
+  --warning-bg: #2a200d;
+  --warning-line: #713f12;
+  --warning-ink: #fde68a;
+  --danger-bg: #2a1215;
+  --danger-line: #7f1d1d;
+  --danger-ink: #fca5a5;
+  --success-bg: #0f2419;
+  --success-line: #166534;
+  --success-ink: #86efac;
+
+  --fc-page-bg-color: var(--bg);
+  --fc-neutral-bg-color: var(--bg-subtle);
+  --fc-border-color: var(--line);
+  --fc-today-bg-color: rgba(74, 222, 128, 0.08);
+  --fc-list-event-hover-bg-color: var(--bg-hover);
+  --fc-button-bg-color: var(--bg);
+  --fc-button-border-color: var(--line);
+  --fc-button-text-color: var(--ink);
+  --fc-button-hover-bg-color: var(--bg-hover);
+  --fc-button-hover-border-color: var(--ink);
+  --fc-button-active-bg-color: var(--ink);
+  --fc-button-active-border-color: var(--ink);
 }
 
 * {
@@ -131,10 +170,10 @@ body {
 .btn-primary {
   background: var(--ink);
   border-color: var(--ink);
-  color: #ffffff;
+  color: var(--bg);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #27272a;
-  border-color: #27272a;
+  background: var(--ink-hover);
+  border-color: var(--ink-hover);
 }

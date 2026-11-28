@@ -1,4 +1,3 @@
-/* src/components/DurationPicker.module.css */
 .group {
   display: inline-flex;
   border: 1px solid var(--line);
@@ -20,7 +19,6 @@
   cursor: pointer;
   font-family: var(--font-mono);
   font-size: 0.9rem;
-  transition: background-color 0.1s ease;
 }
 
 .fullWidth .btn {
@@ -38,5 +36,5 @@
 .btnActive,
 .btnActive:hover {
   background: var(--ink);
-  color: #ffffff;
+  color: var(--bg);
 }

@@ -186,13 +186,17 @@ export function EnergyMixSection() {
                   layout="vertical"
                   margin={{ top: 4, right: 48, left: 4, bottom: 4 }}
                 >
-                  <CartesianGrid vertical horizontal={false} stroke="#f4f4f5" />
+                  <CartesianGrid
+                    vertical
+                    horizontal={false}
+                    stroke="var(--line)"
+                  />
                   <XAxis
                     type="number"
                     tickFormatter={(v) => `${v}%`}
-                    axisLine={{ stroke: "#e4e4e7" }}
+                    axisLine={{ stroke: "var(--line)" }}
                     tickLine={false}
-                    tick={{ fill: "#71717a", fontSize: 12 }}
+                    tick={{ fill: "var(--ink-muted)", fontSize: 12 }}
                   />
                   <YAxis
                     type="category"
@@ -200,13 +204,15 @@ export function EnergyMixSection() {
                     width={72}
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#18181b", fontSize: 13 }}
+                    tick={{ fill: "var(--ink-secondary)", fontSize: 13 }}
                   />
                   <Tooltip
-                    cursor={{ fill: "#f4f4f5" }}
+                    cursor={{ fill: "var(--bg-hover)" }}
                     formatter={(value) => [`${value ?? 0}%`, "Średni udział"]}
                     contentStyle={{
-                      border: "1px solid #e4e4e7",
+                      backgroundColor: "var(--bg)",
+                      color: "var(--ink)",
+                      border: "1px solid var(--line)",
                       borderRadius: "3px",
                       fontSize: "0.85rem",
                       boxShadow: "none",
@@ -216,6 +222,7 @@ export function EnergyMixSection() {
                     dataKey="value"
                     barSize={18}
                     animationDuration={250}
+                    fill="var(--ink-secondary)"
                     shape={(props) => (
                       <Rectangle
                         x={props.x}
@@ -223,7 +230,11 @@ export function EnergyMixSection() {
                         width={props.width}
                         height={props.height}
                         radius={[0, 2, 2, 0]}
-                        fill={props.payload?.isClean ? "#15803d" : "#a1a1aa"}
+                        fill={
+                          props.payload?.isClean
+                            ? "var(--clean)"
+                            : "var(--fossil)"
+                        }
                       />
                     )}
                   >
@@ -232,7 +243,7 @@ export function EnergyMixSection() {
                       position="right"
                       formatter={(val) => `${val ?? 0}%`}
                       style={{
-                        fill: "#52525b",
+                        fill: "var(--ink-secondary)",
                         fontSize: 12,
                         fontFamily: "ui-monospace, SFMono-Regular, monospace",
                       }}

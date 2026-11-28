@@ -20,13 +20,13 @@
 
 .hourBtn {
   background: var(--bg);
+  color: var(--ink);
   border: none;
   border-right: 1px solid var(--line);
   padding: 8px 20px;
   cursor: pointer;
   font-family: var(--font-mono);
   font-size: 0.95rem;
-  transition: background-color 0.1s ease;
 }
 
 .hourBtn:last-child {
@@ -39,7 +39,7 @@
 
 .hourBtnActive {
   background: var(--ink);
-  color: #ffffff;
+  color: var(--bg);
 }
 
 .hourBtnActive:hover {
