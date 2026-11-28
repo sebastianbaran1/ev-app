@@ -1,0 +1,13 @@
+.grid {
+  display: grid;
+  grid-template-columns: clamp(260px, 30%, 360px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 920px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

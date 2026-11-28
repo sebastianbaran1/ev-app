@@ -1,0 +1,80 @@
+.panel {
+  border: 1px solid var(--line);
+  padding: 20px;
+  background: var(--bg);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.filterSelect {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.filterSelect:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.calendarTheme {
+  --fc-classic-background: var(--bg);
+  --fc-classic-foreground: var(--ink);
+  --fc-classic-muted-foreground: var(--ink-muted);
+  --fc-classic-border: var(--line);
+  --fc-classic-strong-border: var(--ink-muted);
+  --fc-classic-today: rgba(24, 24, 27, 0.04);
+  --fc-classic-primary: var(--ink);
+  --fc-classic-primary-foreground: #ffffff;
+  --fc-classic-button: var(--ink);
+  --fc-classic-button-border: var(--ink);
+  --fc-classic-button-strong: #27272a;
+  --fc-classic-button-strong-border: var(--ink);
+  --fc-classic-button-foreground: #ffffff;
+  --fc-classic-now: var(--clean);
+}
+
+.calendarTheme > div > div:first-child > div:nth-child(2) > * {
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.calendarTheme > div > div:first-child button {
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  height: 32px;
+}
+
+@media (max-width: 640px) {
+  .calendarTheme > div > div:first-child {
+    column-gap: 32px;
+  }
+  .calendarTheme > div > div:first-child > div:nth-child(2) {
+    order: -1;
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 415px) {
+  .filterSelect {
+    width: 100%;
+  }
+}

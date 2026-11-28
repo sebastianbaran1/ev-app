@@ -15,6 +15,9 @@
   --danger-bg: #fef2f2;
   --danger-line: #fecaca;
   --danger-ink: #991b1b;
+  --success-bg: #ecfdf5;
+  --success-line: #86efac;
+  --success-ink: #15803d;
   --font-sans:
     -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -92,6 +95,12 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+}
+
+.banner-success {
+  background: var(--success-bg);
+  border: 1px solid var(--success-line);
+  color: var(--success-ink);
 }
 
 .btn {

@@ -1,6 +1,7 @@
 import styles from "./App.module.css";
 import { EnergyMixSection } from "./components/EnergyMixSection";
 import { ChargingWindowSection } from "./components/ChargingWindowSection";
+import { ReservationsSection } from "./components/reservations/ReservationsSection";
 
 export function App() {
   return (
@@ -13,6 +14,7 @@ export function App() {
       <main>
         <EnergyMixSection />
         <ChargingWindowSection />
+        <ReservationsSection />
       </main>
     </div>
   );
