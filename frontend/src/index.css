@@ -177,3 +177,10 @@ body {
   background: var(--ink-hover);
   border-color: var(--ink-hover);
 }
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
