@@ -9,7 +9,16 @@ import reservationRoutes from "./routes/reservationRoutes.js";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors());
+const allowedOrigins = process.env.CORS_ORIGIN?.split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: allowedOrigins?.length ? allowedOrigins : true,
+  }),
+);
+
 app.use(express.json());
 
 app.get("/api/health", (_req, res) => {
