@@ -5,7 +5,7 @@ import { Prisma } from "../config/db.js";
 export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   if (err instanceof ZodError) {
     res.status(400).json({
-      error: err.issues[0]?.message ?? "Invalid request data",
+      error: err.issues[0]?.message ?? "Nieprawidłowe dane żądania",
     });
     return;
   }
@@ -13,12 +13,12 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   if (err instanceof Prisma.PrismaClientKnownRequestError) {
     if (err.code === "P2034") {
       res.status(409).json({
-        error: "Request conflicted with another operation, please try again",
+        error: "Wystąpił konflikt z inną operacją, spróbuj ponownie",
       });
       return;
     }
   }
 
   console.error(err);
-  res.status(500).json({ error: "Internal server error" });
+  res.status(500).json({ error: "Wewnętrzny błąd serwera" });
 };

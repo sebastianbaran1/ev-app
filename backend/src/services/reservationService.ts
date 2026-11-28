@@ -21,7 +21,7 @@ export async function createReservation(input: {
     return {
       ok: false as const,
       status: 400,
-      error: "Reservation cannot start in the past",
+      error: "Rezerwacja nie może zaczynać się w przeszłości",
     };
   }
 
@@ -37,7 +37,7 @@ export async function createReservation(input: {
         return {
           ok: false as const,
           status: 404,
-          error: "Charger not found",
+          error: "Nie znaleziono wybranej ładowarki",
         };
       }
 
@@ -53,7 +53,7 @@ export async function createReservation(input: {
         return {
           ok: false as const,
           status: 409,
-          error: "This charger is already reserved during the selected time",
+          error: "Ta ładowarka jest już zarezerwowana w wybranym terminie",
         };
       }
 
@@ -83,7 +83,7 @@ export async function cancelReservation(id: string) {
     return {
       ok: false as const,
       status: 404,
-      error: "Reservation not found",
+      error: "Nie znaleziono rezerwacji",
     };
   }
 

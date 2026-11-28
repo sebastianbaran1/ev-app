@@ -9,26 +9,26 @@ import {
 const router = Router();
 
 const reservationQuerySchema = z.object({
-  chargerId: z.uuid("Invalid charger ID").optional(),
+  chargerId: z.uuid("Nieprawidłowy identyfikator ładowarki").optional(),
 });
 
 const reservationIdSchema = z.object({
-  id: z.uuid("Invalid reservation ID"),
+  id: z.uuid("Nieprawidłowy identyfikator rezerwacji"),
 });
 
 const createReservationSchema = z.object({
-  chargerId: z.uuid("Invalid charger ID"),
+  chargerId: z.uuid("Nieprawidłowy identyfikator ładowarki"),
   startTime: z.iso
     .datetime({
       offset: true,
-      error: "startTime must be a valid ISO 8601 date with timezone",
+      error: "Nieprawidłowy format daty rozpoczęcia",
     })
     .transform((val) => new Date(val)),
   durationHours: z
     .number()
-    .int("Duration must be a whole number")
-    .min(1, "Duration must be at least 1 hour")
-    .max(6, "Duration cannot exceed 6 hours"),
+    .int("Czas trwania musi być liczbą całkowitą")
+    .min(1, "Czas trwania musi wynosić co najmniej 1 godzinę")
+    .max(6, "Czas trwania nie może przekraczać 6 godzin"),
 });
 
 router.get("/reservations", async (req, res) => {
@@ -58,7 +58,10 @@ router.delete("/reservations/:id", async (req, res) => {
     return;
   }
 
-  res.json({ message: "Reservation cancelled", reservation: result.data });
+  res.json({
+    message: "Rezerwacja została anulowana",
+    reservation: result.data,
+  });
 });
 
 export default router;
